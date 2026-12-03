@@ -1,22 +1,48 @@
 function WeatherCard({weather}) {
     return (
         <div className="weather_card">
-            <h2>{weather.name}</h2>
-            <img src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`} 
-            alt={weather.weather[0].description}
-            />
-            <p>{weather.weather[0].description}</p>
-
-            <p>Temperature: {(weather.main.temp).toFixed(1)}°C</p>
-            <p>Humidity: {weather.main.humidity}%</p>
-            <p>Feels Like: {weather.main.feels_like}°C</p>
-            <p>Min temperature: {weather.main.temp_min}°C</p>
-            <p>Max temperature: {weather.main.temp_max}°C</p>
-            <p>Wind Speed: {weather.wind.speed} m/s</p>
-            <p>Pressure: {weather.main.pressure} hPa</p>
-            <p>Visibility: {weather.visibility/ 1000} km</p>
-            <p>Cloudiness: {weather.clouds.all}%</p>
-            <p>Country: {weather.sys.country}</p>
+            
+            <div className="weather_box">
+                <p>Humidity</p>
+                <h3>{weather.main.humidity}%</h3>
+            </div>
+            <div className="weather_box">
+                <p>Feels like</p>
+                <h3>{weather.main.feels_like}°C</h3>
+            </div>
+            <div className="weather_box">
+                <p>Min temperature</p>
+                <h3>{weather.main.temp_min}°C</h3>
+            </div>
+            <div className="weather_box">
+                <p>Max temperature</p>
+                <h3>{weather.main.temp_max}°C</h3>
+            </div>
+            <div className="main_weather">
+                <h2>{weather.name}, {weather.sys.country}</h2>
+                <img src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`} 
+                alt={weather.weather[0].description}
+                />
+                <h1>{(weather.main.temp).toFixed(1)}°C</h1>
+                <p>{weather.weather[0].description}</p>
+            </div>
+            <div className="weather_box">
+                <p>Wind Speed</p>
+                <h3>{weather.wind.speed} m/s</h3>
+            </div>
+            <div className="weather_box">
+                <p>Pressure</p>
+                <h3>{weather.main.pressure} hPa</h3>
+            </div>
+            <div className="weather_box">
+                <p>Visibility</p>
+                <h3>{weather.visibility/ 1000} km</h3>
+            </div>
+            <div className="weather_box">
+                <p>Cloudiness</p>
+                <h3>{weather.clouds.all}%</h3>
+            </div>
+            
         </div>
     )
 }

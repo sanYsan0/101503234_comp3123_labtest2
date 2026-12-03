@@ -2,29 +2,38 @@ import {useState,useEffect} from 'react'
 import api from "./api.js"
 import './App.css'
 import WeatherCard from './components/WeatherCard.jsx'
+import {from} from "rxjs"
 
 function App() {
   const [weather, setWeather] = useState(null)
   const [city, setCity] = useState("Toronto")
   const [search, setSearch] = useState("Toronto")
+  const [error, setError] = useState("")
   useEffect(() => {
-    api.get("/weather", {
+    const weatherObservable = from (api.get("/weather", {
       params: {
         q: search,
         appid: import.meta.env.VITE_WEATHER_API_KEY,
         units: "metric"
       }
-    })
-    .then(response => {
-      setWeather(response.data)
-    })
-    .catch(error => {
-      console.log(error)
-    })
-  }, [search])
+    }))
+    const subscription = weatherObservable.subscribe({
+      next: response => {
+        setWeather(response.data)
+        setError("")
+      },
+      error: error => {
+        console.log(error)
+        setError("Unable to find weather information.")
+        setWeather(null)
+      }
+})
+
+return () => subscription.unsubscribe()
+}, [search])
 
   return (
-    <div>
+    <div className='weather_app'>
       <h1>Weather App</h1>
       <input 
       type="text"
@@ -36,6 +45,7 @@ function App() {
        <button onClick={() => setSearch(city)}>
           Search
        </button>
+       {error && <p>{error}</p>}
       {weather && <WeatherCard weather={weather} />}
     </div>
   )

@@ -1,16 +1,59 @@
-# React + Vite
+Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Project Description
+- This is  a weather application made with React. Users can search for a city and check the current weather. The default city is Toronto.
 
-Currently, two official plugins are available:
+Fratures
+- Search weather by city name
+- Display current temperature
+- Display weather description and icon
+- Display minimum and maximum temperature
+- Display humidity and feels like temperature
+- Display wind speed, pressure, visibility, and cloudiness
+- Show an error message when a city is not found
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Technologies Used
+- React
+- Vite
+- JavaScript
+- CSS
+- Axios
+- RxJS
+- OpenWeatherMap API
+- GitHib
+- Vercel
 
-## React Compiler
+Installation and Setup
+- Clone the GitHub repository
+- Run npm install to install the packages
+- Create a .env file in the project folder
+-  Add your OpenWeatherMap API key VITE_WEATHER_API_KEY=your_api_key
+- Run npm run dev to start the application
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Weather API
+- I used the OpenWeatherMap API to get current weather data.
 
-## Expanding the ESLint configuration
+- API URL: https://api.openweathermap.org/data/2.5/weather
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- I used Axios to get data from the API and RxJS to handle the API response. The temperature is displayed in Celcius
+
+UI Design
+- I used CSS Grid to place the weather information around the current temperature. I used a light blue background and white boxes to make the application simple and easy to read
+
+Deployment
+- The application is deployed on Vercel
+
+- Live Website: https://101503234-comp3123-labtest2.vercel.app
+
+- GitHib Repository: https://github.com/sanYsan0/101503234_comp3123_labtest2
+
+Screenshots
+- Toronto Weather(toronto.png)
+![Toronto](screenshots/toronto.png)
+- Seoul Weather(seoul.png)
+![Seoul](screenshots/seoul.png)
+- Error Message(error.png)
+![Error](screenshots/error.png)
+
+Notes
+- The API key is not included in the GitHub repository. Users need their own API key to run the application locally
